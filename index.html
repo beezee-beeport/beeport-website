@@ -74,7 +74,11 @@
     justify-content: space-between;
   }
 
+  /* Navbar logo = bee icon (cross-fades light/dark on scroll) + BeePORT text. */
   .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.3px;
@@ -82,6 +86,32 @@
     text-decoration: none;
     transition: color 0.3s ease;
   }
+
+  /* Icon container holds the two-image cross-fade. Light image stays in
+     document flow and sets the container's intrinsic width; dark image
+     is absolutely overlaid on top and fades in on .nav.scrolled. */
+  .logo-icons {
+    position: relative;
+    display: inline-flex;
+    height: 32px;
+  }
+
+  .logo-icons img {
+    height: 32px;
+    width: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+  }
+
+  .logo-icons .logo-dark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+  }
+
+  .nav.scrolled .logo-light { opacity: 0; }
+  .nav.scrolled .logo-dark { opacity: 1; }
 
   .logo .logo-bee { color: var(--amber); }
   .logo .logo-port { color: inherit; }
@@ -661,7 +691,11 @@
 <nav class="nav" id="nav">
   <div class="container nav-inner">
     <a href="#top" class="logo" aria-label="BeePORT Technology">
-      <span class="logo-bee">Bee</span><span class="logo-port">PORT</span>
+      <span class="logo-icons" aria-hidden="true">
+        <img src="assets/img/beeport-logo-light.png" alt="" class="logo-light">
+        <img src="assets/img/beeport-logo-dark.png"  alt="" class="logo-dark">
+      </span>
+      <span><span class="logo-bee">Bee</span><span class="logo-port">PORT</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
