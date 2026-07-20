@@ -461,6 +461,12 @@
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.3px;
+    text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .product-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
   }
 
   .product-visual {
@@ -792,7 +798,7 @@
           <li>Voice-first design</li>
           <li>Govt job alerts</li>
         </ul>
-        <div class="product-badge">▶ Coming Soon on Google Play</div>
+        <a class="product-badge" href="https://play.google.com/store/apps/details?id=com.beeport.beezee" target="_blank" rel="noopener">▶ Get it on Google Play</a>
       </div>
       <div class="product-visual">
         <div class="product-bee" aria-hidden="true">B</div>
